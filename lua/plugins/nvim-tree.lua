@@ -15,7 +15,7 @@ return {
             },
         },
         filters = {
-            dotfiles = true, -- 显示隐藏文件（以 . 开头的文件）
+            dotfiles = false, -- 显示隐藏文件（以 . 开头的文件）
         },
     },
 }

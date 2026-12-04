@@ -31,6 +31,5 @@ return {
         { "<leader>x", ":bdelete<CR>",             silent = true },
         { "<leader>f", ":BufferLinePick<CR>",      silent = true },
     },
-    event = { "BufReadPre", "BufAdd", "BufNewFile" },
     lazy = false,
 }
