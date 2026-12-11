@@ -4,9 +4,11 @@ return {
     dependencies = {
         "nvim-lua/plenary.nvim",
         "sindrets/diffview.nvim",
-        "nvim-telescope/telescope.nvim",
     },
     cmd = "Neogit",
+    keys = {
+        { "<leader>gn", "<cmd>Neogit<cr>", desc = "Neogit" },
+    },
     config = function()
         local neogit = require("neogit")
         neogit.setup({

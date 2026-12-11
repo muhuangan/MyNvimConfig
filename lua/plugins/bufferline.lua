@@ -26,10 +26,19 @@ return {
     }
     ,
     keys = {
-        { "<leader>h", ":BufferLineCyclePrev<CR>", silent = true },
-        { "<leader>l", ":BufferLineCycleNext<CR>", silent = true },
-        { "<leader>x", ":bdelete<CR>",             silent = true },
-        { "<leader>f", ":BufferLinePick<CR>",      silent = true },
+        -- LazyVim 风格：buffer 导航与操作
+        { "<S-h>", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
+        { "<S-l>", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
+        { "[b", "<cmd>BufferLineCyclePrev<cr>", desc = "Prev Buffer" },
+        { "]b", "<cmd>BufferLineCycleNext<cr>", desc = "Next Buffer" },
+        { "<leader>bb", "<cmd>e #<cr>", desc = "Switch to Other Buffer" },
+        { "<leader>bd", "<cmd>bdelete<cr>", desc = "Delete Buffer" },
+        { "<leader>bo", function() Snacks.bufdelete.other() end, desc = "Delete Other Buffers" },
+        { "<leader>bp", "<cmd>BufferLinePick<cr>", desc = "Pick Buffer" },
+
+        -- 保留原有快速切换
+        { "<leader>h", "<cmd>BufferLineCyclePrev<cr>", silent = true, desc = "Prev Buffer" },
+        { "<leader>l", "<cmd>BufferLineCycleNext<cr>", silent = true, desc = "Next Buffer" },
     },
     lazy = false,
 }
