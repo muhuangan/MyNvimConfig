@@ -50,12 +50,14 @@ return {
                     vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = buf, desc = "Goto Definition" })
                     vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = buf, desc = "References" })
                     vim.keymap.set("n", "gI", vim.lsp.buf.implementation, { buffer = buf, desc = "Goto Implementation" })
-                    vim.keymap.set("n", "gy", vim.lsp.buf.type_definition, { buffer = buf, desc = "Goto Type Definition" })
+                    vim.keymap.set("n", "gy", vim.lsp.buf.type_definition,
+                        { buffer = buf, desc = "Goto Type Definition" })
                     vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = buf, desc = "Goto Declaration" })
                     vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = buf, desc = "Hover" })
                     vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { buffer = buf, desc = "Code Action" })
                     vim.keymap.set("n", "<leader>cr", vim.lsp.buf.rename, { buffer = buf, desc = "Rename" })
-                    vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { buffer = buf, desc = "Line Diagnostics" })
+                    vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float,
+                        { buffer = buf, desc = "Line Diagnostics" })
 
                     -- <leader>cf：conform 格式化并保存
                     vim.keymap.set("n", "<leader>cf", function()

@@ -4,6 +4,7 @@ return {
     event = "VeryLazy",
     opts = {
         spec = {
+            { "<leader>a", group = "ai/opencode" },
             { "<leader>b", group = "buffer" },
             { "<leader>c", group = "code" },
             { "<leader>f", group = "file/find" },

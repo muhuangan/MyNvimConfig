@@ -6,13 +6,13 @@
 
 配置本身只依赖插件，以下外部程序由系统提供，通过 `PATH` 解析：
 
-| 用途 | 程序 |
-|---|---|
-| 搜索 / 文件 | `rg`、`fd` |
-| LSP | `clangd`、`lua-language-server`、`marksman` |
-| 格式化 | `clang-format`、`prettier` |
-| 构建 | `cmake`、`gcc` |
-| 图片渲染（可选） | `magick` |
+| 用途             | 程序                                        |
+| ---------------- | ------------------------------------------- |
+| 搜索 / 文件      | `rg`、`fd`                                  |
+| LSP              | `clangd`、`lua-language-server`、`marksman` |
+| 格式化           | `clang-format`、`prettier`                  |
+| 构建             | `cmake`、`gcc`                              |
+| 图片渲染（可选） | `magick`                                    |
 
 `snacks.image` 的终端内联图片需要支持 Kitty 图形协议的终端。
 
@@ -33,11 +33,13 @@
         ├── bufferline.lua
         ├── catppuccin.lua
         ├── cmake-tools.lua
+        ├── copilot.lua
         ├── gitsigns.lua
         ├── lsp.lua
         ├── lualine.lua
         ├── neogen.lua
         ├── neogit.lua
+        ├── opencode.lua
         ├── nvim-surround.lua
         ├── nvim-treesitter.lua
         ├── render-markdown.lua
@@ -57,11 +59,29 @@
 
 ## 补全与语法
 
-- `blink.cmp`：默认补全源为 lsp、path、snippets、buffer，`super-tab` 键位，文档自动弹出
+- `blink.cmp`：默认补全源为 lsp、path、snippets、buffer、copilot，`super-tab` 键位，文档自动弹出，不显示补全虚影
 - 命令行补全按上下文取源：`/` `?` 用 buffer，`:` 用 cmdline
 - 模糊匹配使用 Rust 实现
 - `nvim-treesitter` main 分支，内置 `c`、`lua` 解析器，高亮由 Neovim 核心按文件类型启动
 - 主题 `catppuccin-mocha`
+
+## Copilot
+
+- `copilot.lua`：Copilot Language Server 客户端，`InsertEnter` 时加载，命令 `:Copilot`
+- `blink-copilot`：`blink.cmp` 的 `copilot` 补全源，`score_offset = 100`，异步返回，每次最多 1 条候选
+- 关闭 `copilot.lua` 自带的 suggestion 与 panel，也关闭 `blink.cmp` 的 ghost_text；候选只在 `blink.cmp` 菜单里展示，沿用 `super-tab` 键位接受。这样只有一条请求链，不重复消耗 Copilot 补全额度
+- 对 `markdown`、`gitcommit`、`gitrebase` 启用，`yaml`、`help` 保持默认关闭
+- `lualine` 显示 Copilot 状态：未启动时不显示，警告时显示 `Copilot!`
+- 命令：`:Copilot auth` 登录，`:Copilot status` 查看状态，`:Copilot enable` / `:Copilot disable` 全局开关，`:Copilot toggle` 当前缓冲区挂载或卸下
+
+## OpenCode
+
+- `NickvanDyke/opencode.nvim` 锁定 `main` 分支：tag 版 v1.0.2 只支持 OpenCode v1，main 支持 OpenCode v2（本机为 v2.5.1）
+- 自动发现本机正在运行的 OpenCode daemon，无需在 nvim 内启动服务；支持指定远端 server
+- 右侧可开一个 OpenCode 终端作为侧边栏（OpenCode 自带 TUI，不是自定义聊天面板）：`<leader>at` 或终端内 `<C-.>` 切换；agent 开始执行时自动显示但不抢焦点；未发现 daemon 时自动在该终端启动
+- 上下文占位符：`@this`（选区或光标）、`@buffer`、`@buffers`、`@diagnostics`、`@visible` 等；OpenCode 从磁盘读取文件，发送前先保存
+- `VeryLazy` 加载，不拖慢启动
+- 内置提示词：`diagnostics`、`document`、`explain`、`fix`、`implement`、`optimize`、`review`、`test`
 
 ## LSP 与格式化
 
@@ -105,81 +125,92 @@
 
 ### 全局
 
-| 键位 | 功能 |
-|---|---|
-| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | 窗口间移动 |
-| `<leader>j` / `<leader>k` | 移动到下 / 上窗口 |
-| `<C-s>` | 保存（插入、普通、可视、选择模式） |
-| `<Esc>` | 清除搜索高亮 |
-| `j` / `k` | 无 count 时按显示行移动 |
-| `<leader>?` | 查看当前 buffer 的键位 |
+| 键位                            | 功能                               |
+| ------------------------------- | ---------------------------------- |
+| `<C-h>` `<C-j>` `<C-k>` `<C-l>` | 窗口间移动                         |
+| `<leader>j` / `<leader>k`       | 移动到下 / 上窗口                  |
+| `<C-s>`                         | 保存（插入、普通、可视、选择模式） |
+| `<Esc>`                         | 清除搜索高亮                       |
+| `j` / `k`                       | 无 count 时按显示行移动            |
+| `<leader>?`                     | 查看当前 buffer 的键位             |
 
 ### Buffer
 
-| 键位 | 功能 |
-|---|---|
-| `<S-h>` / `<S-l>` | 上一个 / 下一个 buffer |
-| `[b` / `]b` | 上一个 / 下一个 buffer |
+| 键位                      | 功能                   |
+| ------------------------- | ---------------------- |
+| `<S-h>` / `<S-l>`         | 上一个 / 下一个 buffer |
+| `[b` / `]b`               | 上一个 / 下一个 buffer |
 | `<leader>h` / `<leader>l` | 上一个 / 下一个 buffer |
-| `<leader>bb` | 切换到另一个 buffer |
-| `<leader>bd` | 删除当前 buffer |
-| `<leader>bo` | 删除其他 buffer |
-| `<leader>bp` | 选择 buffer |
+| `<leader>bb`              | 切换到另一个 buffer    |
+| `<leader>bd`              | 删除当前 buffer        |
+| `<leader>bo`              | 删除其他 buffer        |
+| `<leader>bp`              | 选择 buffer            |
 
 ### 文件与搜索
 
-| 键位 | 功能 |
-|---|---|
-| `<leader><space>` / `<leader>ff` | 查找文件 |
-| `<leader>t` | 智能 picker（buffer / 最近 / 文件） |
-| `<leader>fg` / `<leader>sg` | 实时 grep |
-| `<leader>fr` | 最近文件 |
-| `<leader>fp` | 项目（`~/Projects`） |
-| `<leader>fe` / `<leader>o` | 文件树 |
-| `<leader>fb` | buffer 列表 |
-| `<leader>fc` | 配置文件 |
-| `<leader>sw` | 搜索光标下单词 |
-| `<leader>sd` / `<leader>sD` | 全局 / 当前 buffer 诊断 |
-| `<leader>sq` / `<leader>sl` | quickfix / loclist |
+| 键位                             | 功能                                |
+| -------------------------------- | ----------------------------------- |
+| `<leader><space>` / `<leader>ff` | 查找文件                            |
+| `<leader>t`                      | 智能 picker（buffer / 最近 / 文件） |
+| `<leader>fg` / `<leader>sg`      | 实时 grep                           |
+| `<leader>fr`                     | 最近文件                            |
+| `<leader>fp`                     | 项目（`~/Projects`）                |
+| `<leader>fe` / `<leader>o`       | 文件树                              |
+| `<leader>fb`                     | buffer 列表                         |
+| `<leader>fc`                     | 配置文件                            |
+| `<leader>sw`                     | 搜索光标下单词                      |
+| `<leader>sd` / `<leader>sD`      | 全局 / 当前 buffer 诊断             |
+| `<leader>sq` / `<leader>sl`      | quickfix / loclist                  |
+
+### OpenCode（`<leader>a` 组）
+
+| 键位                   | 功能                                  |
+| ---------------------- | ------------------------------------- |
+| `<leader>aa`           | 向 OpenCode 提问（带 `@this` 上下文） |
+| `<leader>as`           | 选择 OpenCode 功能 / 提示词           |
+| `<leader>ar`           | 把选区或后接的文本对象发送给 OpenCode |
+| `<leader>al`           | 把当前行发送给 OpenCode               |
+| `<leader>at`           | 打开 / 关闭右侧 OpenCode 终端         |
+| `<C-.>`（普通 / 终端） | 切换右侧 OpenCode 终端                |
 
 ### LSP
 
-| 键位 | 功能 |
-|---|---|
-| `gd` / `gD` | 定义 / 声明 |
-| `gr` | 引用 |
-| `gI` / `gy` | 实现 / 类型定义 |
-| `K` | 悬浮文档 |
-| `<leader>ca` | code action |
-| `<leader>cr` | 重命名 |
-| `<leader>cd` | 当前行诊断 |
-| `<leader>cf` | 格式化并保存 |
+| 键位         | 功能            |
+| ------------ | --------------- |
+| `gd` / `gD`  | 定义 / 声明     |
+| `gr`         | 引用            |
+| `gI` / `gy`  | 实现 / 类型定义 |
+| `K`          | 悬浮文档        |
+| `<leader>ca` | code action     |
+| `<leader>cr` | 重命名          |
+| `<leader>cd` | 当前行诊断      |
+| `<leader>cf` | 格式化并保存    |
 
 ### 诊断列表
 
-| 键位 | 功能 |
-|---|---|
+| 键位                        | 功能                    |
+| --------------------------- | ----------------------- |
 | `<leader>xx` / `<leader>xX` | 全局 / 当前 buffer 诊断 |
-| `<leader>cs` / `<leader>cS` | 符号 / LSP 引用 |
-| `<leader>xL` / `<leader>xQ` | loclist / quickfix |
+| `<leader>cs` / `<leader>cS` | 符号 / LSP 引用         |
+| `<leader>xL` / `<leader>xQ` | loclist / quickfix      |
 
 ### Git
 
-| 键位 | 功能 |
-|---|---|
-| `]c` / `[c` | 下一个 / 上一个 hunk |
-| `<leader>gs` / `<leader>gr` | 暂存 / 重置 hunk |
-| `<leader>gS` / `<leader>gR` | 暂存 / 重置整个 buffer |
-| `<leader>gu` | 撤销暂存 |
-| `<leader>gp` | 预览 hunk |
-| `<leader>gb` | 行 blame |
+| 键位                        | 功能                           |
+| --------------------------- | ------------------------------ |
+| `]c` / `[c`                 | 下一个 / 上一个 hunk           |
+| `<leader>gs` / `<leader>gr` | 暂存 / 重置 hunk               |
+| `<leader>gS` / `<leader>gR` | 暂存 / 重置整个 buffer         |
+| `<leader>gu`                | 撤销暂存                       |
+| `<leader>gp`                | 预览 hunk                      |
+| `<leader>gb`                | 行 blame                       |
 | `<leader>gd` / `<leader>gD` | diff 当前文件 / 与上一版本比较 |
-| `<leader>gt` | 切换行 blame |
-| `<leader>gn` | 打开 Neogit |
+| `<leader>gt`                | 切换行 blame                   |
+| `<leader>gn`                | 打开 Neogit                    |
 
 ### 注释
 
-| 键位 | 功能 |
-|---|---|
+| 键位         | 功能     |
+| ------------ | -------- |
 | `<leader>nf` | 函数注释 |
 | `<leader>nt` | 类型注释 |

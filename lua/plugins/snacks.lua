@@ -36,15 +36,15 @@ return {
     },
     keys = {
         -- file / find
-        { "<leader><space>", function() Snacks.picker.files() end, desc = "Find Files" },
-        { "<leader>ff", function() Snacks.picker.files() end, desc = "Find Files" },
-        { "<leader>t", function() Snacks.picker.smart() end, desc = "Smart Picker (buffers/recent/files)" },
-        { "<leader>fg", function() Snacks.picker.grep() end, desc = "Live Grep" },
-        { "<leader>fr", function() Snacks.picker.recent() end, desc = "Recent Files" },
-        { "<leader>fp", function() Snacks.picker.projects() end, desc = "Projects" },
-        { "<leader>fe", function() Snacks.explorer() end, desc = "Explorer" },
-        { "<leader>o", function() Snacks.explorer() end, desc = "Explorer" },
-        { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
+        { "<leader><space>", function() Snacks.picker.files() end,    desc = "Find Files" },
+        { "<leader>ff",      function() Snacks.picker.files() end,    desc = "Find Files" },
+        { "<leader>t",       function() Snacks.picker.smart() end,    desc = "Smart Picker (buffers/recent/files)" },
+        { "<leader>fg",      function() Snacks.picker.grep() end,     desc = "Live Grep" },
+        { "<leader>fr",      function() Snacks.picker.recent() end,   desc = "Recent Files" },
+        { "<leader>fp",      function() Snacks.picker.projects() end, desc = "Projects" },
+        { "<leader>fe",      function() Snacks.explorer() end,        desc = "Explorer" },
+        { "<leader>o",       function() Snacks.explorer() end,        desc = "Explorer" },
+        { "<leader>fb",      function() Snacks.picker.buffers() end,  desc = "Buffers" },
         {
             "<leader>fc",
             function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end,
@@ -52,11 +52,11 @@ return {
         },
 
         -- search
-        { "<leader>sg", function() Snacks.picker.grep() end, desc = "Grep" },
-        { "<leader>sw", function() Snacks.picker.grep_word() end, desc = "Grep Word", mode = { "n", "x" } },
-        { "<leader>sd", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
+        { "<leader>sg", function() Snacks.picker.grep() end,               desc = "Grep" },
+        { "<leader>sw", function() Snacks.picker.grep_word() end,          desc = "Grep Word",         mode = { "n", "x" } },
+        { "<leader>sd", function() Snacks.picker.diagnostics() end,        desc = "Diagnostics" },
         { "<leader>sD", function() Snacks.picker.diagnostics_buffer() end, desc = "Buffer Diagnostics" },
-        { "<leader>sq", function() Snacks.picker.qflist() end, desc = "Quickfix" },
-        { "<leader>sl", function() Snacks.picker.loclist() end, desc = "Location List" },
+        { "<leader>sq", function() Snacks.picker.qflist() end,             desc = "Quickfix" },
+        { "<leader>sl", function() Snacks.picker.loclist() end,            desc = "Location List" },
     },
 }

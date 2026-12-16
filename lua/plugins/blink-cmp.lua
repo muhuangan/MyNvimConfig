@@ -6,6 +6,7 @@ return {
         event = { "InsertEnter", "CmdlineEnter" }, -- 进入插入模式和命令行模式时加载
         dependencies = {
             "rafamadriz/friendly-snippets",
+            "fang2hou/blink-copilot",
         },
 
         opts = {
@@ -16,7 +17,7 @@ return {
             completion = {
                 documentation = {
                     auto_show = true,
-                }
+                },
             },
 
             -- 外观设置
@@ -26,7 +27,18 @@ return {
 
             -- 补全源设置
             sources = {
-                default = { "lsp", "path", "snippets", "buffer" },
+                default = { "lsp", "path", "snippets", "buffer", "copilot" },
+                providers = {
+                    copilot = {
+                        name = "copilot",
+                        module = "blink-copilot",
+                        score_offset = 100,
+                        async = true,
+                        opts = {
+                            max_completions = 1,
+                        },
+                    },
+                },
             },
 
             -- 模糊匹配实现
