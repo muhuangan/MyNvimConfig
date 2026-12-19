@@ -33,6 +33,7 @@ return {
                 max_height = 30,
             },
         },
+        lazygit = { enabled = true },
     },
     keys = {
         -- file / find
@@ -53,10 +54,15 @@ return {
 
         -- search
         { "<leader>sg", function() Snacks.picker.grep() end,               desc = "Grep" },
-        { "<leader>sw", function() Snacks.picker.grep_word() end,          desc = "Grep Word",         mode = { "n", "x" } },
+        { "<leader>sw", function() Snacks.picker.grep_word() end,          desc = "Grep Word",                   mode = { "n", "x" } },
         { "<leader>sd", function() Snacks.picker.diagnostics() end,        desc = "Diagnostics" },
         { "<leader>sD", function() Snacks.picker.diagnostics_buffer() end, desc = "Buffer Diagnostics" },
         { "<leader>sq", function() Snacks.picker.qflist() end,             desc = "Quickfix" },
         { "<leader>sl", function() Snacks.picker.loclist() end,            desc = "Location List" },
+
+        -- git (lazygit)
+        { "<leader>gg", function() Snacks.lazygit() end,                   desc = "Lazygit" },
+        { "<leader>gf", function() Snacks.lazygit.log_file() end,          desc = "Lazygit Current File History" },
+        { "<leader>gl", function() Snacks.lazygit.log() end,               desc = "Lazygit Log" },
     },
 }

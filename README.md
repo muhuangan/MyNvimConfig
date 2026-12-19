@@ -38,7 +38,6 @@
         ├── lsp.lua
         ├── lualine.lua
         ├── neogen.lua
-        ├── neogit.lua
         ├── opencode.lua
         ├── nvim-surround.lua
         ├── nvim-treesitter.lua
@@ -103,7 +102,7 @@
 ## Git
 
 - `gitsigns.nvim`：hunk 导航、暂存、重置、撤销暂存、预览、blame、diff
-- `neogit` + `diffview.nvim`：交互式 Git 操作，提交图为 kitty 风格
+- `snacks.lazygit`：调用系统 `lazygit`，在 Neovim 内打开 Git TUI（状态、暂存、提交、分支、rebase、log 等）
 
 ## 界面
 
@@ -206,7 +205,9 @@
 | `<leader>gb`                | 行 blame                       |
 | `<leader>gd` / `<leader>gD` | diff 当前文件 / 与上一版本比较 |
 | `<leader>gt`                | 切换行 blame                   |
-| `<leader>gn`                | 打开 Neogit                    |
+| `<leader>gg`                | 打开 Lazygit                   |
+| `<leader>gf`                | 当前文件 Git 历史（Lazygit）   |
+| `<leader>gl`                | Git log（Lazygit）             |
 
 ### 注释
 
