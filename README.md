@@ -75,12 +75,11 @@
 
 ## OpenCode
 
-- `NickvanDyke/opencode.nvim` 锁定 `main` 分支：tag 版 v1.0.2 只支持 OpenCode v1，main 支持 OpenCode v2（本机为 v2.5.1）
-- 自动发现本机正在运行的 OpenCode daemon，无需在 nvim 内启动服务；支持指定远端 server
-- 右侧可开一个 OpenCode 终端作为侧边栏（OpenCode 自带 TUI，不是自定义聊天面板）：`<leader>at` 或终端内 `<C-.>` 切换；agent 开始执行时自动显示但不抢焦点；未发现 daemon 时自动在该终端启动
-- 上下文占位符：`@this`（选区或光标）、`@buffer`、`@buffers`、`@diagnostics`、`@visible` 等；OpenCode 从磁盘读取文件，发送前先保存
+- `NickvanDyke/opencode.nvim` 锁定 `main` 分支，使用 2.0 API，配合 OpenCode v2（本机为 v2.6.4）
+- 插件只负责把文件或选区作为 mention 注入正在运行的 OpenCode 会话；OpenCode 的编辑结果通过 quickfix 列表回传，未修改的缓冲区自动 reload
+- 右侧可开一个 OpenCode 终端作为侧边栏（OpenCode 自带 TUI，不是自定义聊天面板）：`<leader>at` 或终端内 `<C-.>` 切换；agent 开始执行时自动显示但不抢焦点；提问在该终端内完成
+- mention 从磁盘读取文件，发送前先保存
 - `VeryLazy` 加载，不拖慢启动
-- 内置提示词：`diagnostics`、`document`、`explain`、`fix`、`implement`、`optimize`、`review`、`test`
 
 ## LSP 与格式化
 
@@ -161,16 +160,14 @@
 | `<leader>sd` / `<leader>sD`      | 全局 / 当前 buffer 诊断             |
 | `<leader>sq` / `<leader>sl`      | quickfix / loclist                  |
 
-### OpenCode（`<leader>a` 组）
+### OpenCode (`<leader>a` 组)
 
-| 键位                   | 功能                                  |
-| ---------------------- | ------------------------------------- |
-| `<leader>aa`           | 向 OpenCode 提问（带 `@this` 上下文） |
-| `<leader>as`           | 选择 OpenCode 功能 / 提示词           |
-| `<leader>ar`           | 把选区或后接的文本对象发送给 OpenCode |
-| `<leader>al`           | 把当前行发送给 OpenCode               |
-| `<leader>at`           | 打开 / 关闭右侧 OpenCode 终端         |
-| `<C-.>`（普通 / 终端） | 切换右侧 OpenCode 终端                |
+| 键位                  | 功能                                       |
+| --------------------- | ------------------------------------------ |
+| `<leader>ar`          | 把选区或后接的文本对象 mention 到 OpenCode |
+| `<leader>al`          | 把当前行 mention 到 OpenCode               |
+| `<leader>at`          | 打开 / 关闭右侧 OpenCode 终端              |
+| `<C-.>` (普通 / 终端) | 切换右侧 OpenCode 终端                     |
 
 ### LSP
 
